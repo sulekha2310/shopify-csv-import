@@ -1,0 +1,258 @@
+
+// Temporary Shopify connection test
+Route::get('/test-shopify', function () {
+    $client = new \GuzzleHttp\Client();
+
+    try {
+        $response = $client->get(env('SHOPIFY_STORE_URL') . '/admin/api/2025-01/products.json', [
+            'headers' => [
+                'X-Shopify-Access-Token' => env('SHOPIFY_ACCESS_TOKEN'),
+                'Content-Type' => 'application/json',
+            ],
+            'verify' => false,     // ← disables SSL check (OK for local only)
+        ]);
+
+        $data = json_decode($response->getBody(), true);
+
+        // print_r($data);
+        dd([
+            'status' => '✅ SUCCESS',
+            'http_code' => $response->getStatusCode(),
+            'total_products' => count($data['products'] ?? []),
+            'data' => $data
+        ]);
+
+
+    } catch (\Exception $e) {
+        dd([
+            'status' => '❌ FAILED',
+            'error' => $e->getMessage(),
+            'code' => $e->getCode()
+        ]);
+    }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+array:4 [▼ // routes\web.php:31
+  "status" => "✅ SUCCESS"
+  "http_code" => 200
+  "total_products" => 50
+  "data" => array:1 [▼
+    "products" => array:50 [▼
+      0 => array:18 [▼
+        "id" => 9053814292719
+        "title" => "2x2 Basalt Black Honed Hexagon Mosaic"
+        "body_html" => "<p>2x2 Basalt Black Honed Hexagon Mosaic</p>"
+        "vendor" => "Stone Products Unlimited"
+        "product_type" => "Mosaic"
+        "created_at" => "2025-09-08T02:59:04-04:00"
+        "handle" => "2x2-basalt-black-honed-hexagon-mosaic"
+        "updated_at" => "2025-09-17T13:55:33-04:00"
+        "published_at" => "2025-09-08T02:59:05-04:00"
+        "template_suffix" => null
+        "published_scope" => "global"
+        "tags" => "Basalt, Basalt Black, Black, Commercial Exterior Floor, Commercial Exterior Wall, Commercial Interior Floor, Commercial Interior Wall, Decorative, Hexagon, Hone ▶"
+        "status" => "active"
+        "admin_graphql_api_id" => "gid://shopify/Product/9053814292719"
+        "variants" => array:1 [▶]
+        "options" => array:1 [▶]
+        "images" => array:1 [▶]
+        "image" => array:11 [▶]
+      ]
+      1 => array:18 [▼
+        "id" => 9053793452271
+        "title" => "751 Wide Leg Fit Jeans updated"
+        "body_html" => """
+          <p>The 751 Wide Leg Fit jeans are crafted from high-quality cotton denim with just a hint of stretch for freedom of movement in a medium blue rinse. They have a ▶
+          <ul>
+          <li>High Waisted</li>
+          <li>Fitted Through Hip</li>
+          <li>Wide Leg Opening</li>
+          <li>5 Pocket Style</li>
+          <li>Deco On Back Patch Pockets</li>
+          <li>Stetson Branded Buttons, Rivets &amp;Zipper</li>
+          <li>Gentle Sanding Details</li>
+          <li>98% Cotton/2% Spandex</li>
+          <li>Imported</li>
+          </ul>
+          """
+        "vendor" => "KARMAN INC"
+        "product_type" => "womens_jeans"
+        "created_at" => "2025-09-08T02:03:06-04:00"
+        "handle" => "751-wide-leg-fit-jeans-blue"
+        "updated_at" => "2025-09-17T13:17:13-04:00"
+        "published_at" => "2025-09-08T03:45:28-04:00"
+        "template_suffix" => null
+        "published_scope" => "global"
+        "tags" => "age_group_adult, ALL, base_color_blue, collection_womens, collection_womens_bottoms, collection_womens_bottoms_denim, collection_womens_shop_all, collection_wom ▶"
+        "status" => "active"
+        "admin_graphql_api_id" => "gid://shopify/Product/9053793452271"
+        "variants" => array:55 [▶]
+        "options" => array:3 [▶]
+        "images" => array:6 [▶]
+        "image" => array:11 [▶]
+      ]
+      2 => array:18 [▼
+        "id" => 9053797318895
+        "title" => "915 High Rise Straight Fit Crop Jeans"
+        "body_html" => """
+          <p>These 915 High Rise Straight Fit Crop jeans are crafted from cotton denim with just enough stretch for comfort and a medium blue rinse. They have a contour w ▶
+          <li>Sits Just Below Waist</li>
+          <li>5 Pocket Style</li>
+          <li>Contour Waistband</li>
+          <li>Raw Edge Crop Hem</li>
+          <li>Plain Back Pockets</li>
+          <li>Stetson Branded Buttons, Rivets, And Zipper</li>
+          <li>Gentle Sanding And Whisker Details</li>
+          <li>98% Cotton/2% Spandex</li>
+          <li>Imported</li>
+          </ul>
+          """
+        "vendor" => "KARMAN INC"
+        "product_type" => "womens_jeans"
+        "created_at" => "2025-09-08T02:28:40-04:00"
+        "handle" => "915-high-rise-straight-fit-crop-jeans-blue-1"
+        "updated_at" => "2025-09-17T13:16:41-04:00"
+        "published_at" => "2025-09-08T03:44:55-04:00"
+        "template_suffix" => null
+        "published_scope" => "global"
+        "tags" => "age_group_adult, All, base_color_blue, collection_denim_sale, collection_denim_sale_womens, collection_womens, collection_womens_bottoms, collection_womens_bott ▶"
+        "status" => "active"
+        "admin_graphql_api_id" => "gid://shopify/Product/9053797318895"
+        "variants" => array:10 [▶]
+        "options" => array:3 [▶]
+        "images" => array:7 [▶]
+        "image" => array:11 [▶]
+      ]
+      3 => array:18 [▼
+        "id" => 9053797351663
+        "title" => "915 High Rise Straight Fit Crop Jeans"
+        "body_html" => """
+          <p>These black 915 High Rise Straight Fit Crop jeans are crafted from cotton denim with just enough stretch for comfort. They have a contour waistband that sits ▶
+          <li>Sits Just Below Waist</li>
+          <li>5 Pocket Style</li>
+          <li>Contour Waistband</li>
+          <li>Raw Edge Crop Hem</li>
+          <li>Plain Back Pockets</li>
+          <li>Stetson Branded Buttons, Rivets, and Zipper</li>
+          <li>Gentle Sanding and Whisker Details</li>
+          <li>98% Cotton/2% Spandex</li>
+          <li>Imported</li>
+          </ul>
+          """
+        "vendor" => "KARMAN INC"
+        "product_type" => "womens_jeans"
+        "created_at" => "2025-09-08T02:28:44-04:00"
+        "handle" => "915-high-rise-straight-fit-crop-jeans-black"
+        "updated_at" => "2025-09-17T13:16:49-04:00"
+        "published_at" => "2025-09-08T03:45:04-04:00"
+        "template_suffix" => null
+        "published_scope" => "global"
+        "tags" => "age_group_adult, All, base_color_black, collection_denim_sale, collection_denim_sale_womens, collection_womens, collection_womens_bottoms, collection_womens_bot ▶"
+        "status" => "active"
+        "admin_graphql_api_id" => "gid://shopify/Product/9053797351663"
+        "variants" => array:10 [▶]
+        "options" => array:3 [▶]
+        "images" => array:7 [▶]
+        "image" => array:11 [▶]
+      ]
+      4 => array:18 [▼
+        "id" => 9053793419503
+        "title" => "921 High Rise Flare Jeans"
+        "body_html" => """
+          <p>These 921 High Rise Flare jeans are crafted from a durable cotton denim with just enough stretch for comfort and ease of movement. The classic 5-pocket style ▶
+          <li>Sits At Waist</li>
+          <li>Slim Fit Through Thigh And Knee With Flare Leg Opening</li>
+          <li>5 Pocket Style</li>
+          <li>Western Yoke Designs</li>
+          <li>Plain Back Pockets</li>
+          <li>Stetson Branded Buttons, Rivets, &amp; Zipper</li>
+          <li>Gentle Sanding &amp; Whisker Details</li>
+          <li>98% Cotton/2% Spandex</li>
+          <li>Imported</li>
+          </ul>
+          """
+        "vendor" => "KARMAN INC"
+        "product_type" => "womens_jeans"
+        "created_at" => "2025-09-08T02:02:42-04:00"
+        "handle" => "921-high-rise-flare-jeans-blue-1"
+        "updated_at" => "2025-09-17T13:16:26-04:00"
+        "published_at" => "2025-09-08T03:44:39-04:00"
+        "template_suffix" => null
+        "published_scope" => "global"
+        "tags" => "age_group_adult, All, base_color_blue, collection_denim_sale, collection_denim_sale_womens, collection_womens, collection_womens_bottoms, collection_womens_bott ▶"
+        "status" => "active"
+        "admin_graphql_api_id" => "gid://shopify/Product/9053793419503"
+        "variants" => array:44 [▶]
+        "options" => array:3 [▶]
+        "images" => array:7 [▶]
+        "image" => array:11 [▶]
+      ]
+      5 => array:18 [▶]
+      6 => array:18 [▶]
+      7 => array:18 [▶]
+      8 => array:18 [▶]
+      9 => array:18 [▶]
+      10 => array:18 [▶]
+      11 => array:18 [▶]
+      12 => array:18 [▶]
+      13 => array:18 [▶]
+      14 => array:18 [▶]
+      15 => array:18 [▶]
+      16 => array:18 [▶]
+      17 => array:18 [▶]
+      18 => array:18 [▶]
+      19 => array:18 [▶]
+      20 => array:18 [▶]
+      21 => array:18 [▶]
+      22 => array:18 [▶]
+      23 => array:18 [▶]
+      24 => array:18 [▶]
+      25 => array:18 [▶]
+      26 => array:18 [▶]
+      27 => array:18 [▶]
+      28 => array:18 [▶]
+      29 => array:18 [▶]
+      30 => array:18 [▶]
+      31 => array:18 [▶]
+      32 => array:18 [▶]
+      33 => array:18 [▶]
+      34 => array:18 [▶]
+      35 => array:18 [▶]
+      36 => array:18 [▶]
+      37 => array:18 [▶]
+      38 => array:18 [▶]
+      39 => array:18 [▶]
+      40 => array:18 [▶]
+      41 => array:18 [▶]
+      42 => array:18 [▶]
+      43 => array:18 [▶]
+      44 => array:18 [▶]
+      45 => array:18 [▶]
+      46 => array:18 [▶]
+      47 => array:18 [▶]
+      48 => array:18 [▶]
+      49 => array:18 [▶]
+    ]
+  ]
+]
+
